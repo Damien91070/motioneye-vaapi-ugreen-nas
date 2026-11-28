@@ -8,7 +8,20 @@ A Docker image adding Intel iHD VA-API hardware decoding support to [motionEye](
 - Intel media driver and vainfo installed at build time.
 - Linux amd64, Docker Compose and Portainer.
 - Source installation tested with Intel Gen12, MotionEye 0.44.0, Motion 4.7.1 and iHD 25.2.3. Both live views and recordings worked.
-- The clean GHCR image still requires build and runtime validation. Hardware decoding does not guarantee energy savings.
+- GHCR image `1.0.0` successfully built, deployed and validated in production on 2026-11-28. Hardware decoding does not guarantee energy savings.
+
+## Production validation — 1.0.0
+
+Validated on a Ugreen DXP6800 Pro running Debian 13 / OpenMediaVault 8 with Portainer and Intel Alder Lake-P Gen12 graphics:
+
+- GitHub Actions build and GHCR publication successful.
+- Clean image deployed with Intel iHD 25.2.3 and VA-API 1.22 (libva 2.22.0).
+- H.264 and HEVC hardware decoding profiles exposed by vainfo; driver initialization successful.
+- VAAPI configured on both cameras; GPU Video engine activity attributed to Motion observed.
+- Both live camera views, new recordings, existing recordings and custom PTZ controls confirmed working by the operator.
+- Existing persistent mounts and camera configuration retained; no manual driver installation required.
+
+This validation applies to the tested deployment, not every camera or future rebuild. Whole-NAS energy savings have not been established.
 
 ## Installation
 
