@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+camera-*.conf
+motion.conf
+*.db
+*.sqlite*
+*.pem
+*.key
+*.tar
+*.tar.gz
+*.zip
+backups/
+recordings/
+media/
