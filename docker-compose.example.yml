@@ -1,0 +1,20 @@
+services:
+  motioneye:
+    container_name: motioneye
+    image: ghcr.io/damien91070/motioneye-vaapi-ugreen-nas:1.0.0
+    restart: unless-stopped
+    ports:
+      - "5018:8765"
+    devices:
+      - /dev/dri:/dev/dri
+    group_add:
+      - "${RENDER_GID:-105}"
+      - "${VIDEO_GID:-44}"
+    cpus: 2.0
+    mem_limit: 2g
+    volumes:
+      - "${MOTIONEYE_CONFIG_DIR:?Set MOTIONEYE_CONFIG_DIR}:/etc/motioneye"
+      - "${MOTIONEYE_MEDIA_DIR:?Set MOTIONEYE_MEDIA_DIR}:/var/lib/motioneye"
+      - /etc/localtime:/etc/localtime:ro
+      # Optional custom PTZ interface; verify destination after upgrades.
+      # - /path/to/main-ptz.js:/usr/local/lib/python3.13/dist-packages/motioneye/static/js/main.js:ro
